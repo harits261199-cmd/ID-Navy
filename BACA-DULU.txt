@@ -1,0 +1,130 @@
+ID NAVY — paket "iPhone Mandiri" (berdiri sendiri, tanpa laptop)
+==================================================================
+
+APA INI
+Folder ini adalah ID NAVY yang berjalan SEPENUHNYA di iPhone Anda. Tidak ada server, tidak ada laptop yang harus menyala. Kunci Claude/Gemini/OpenAI
+Anda diketik sekali di iPhone dan disimpan hanya di iPhone itu. Anda cukup memasang folder ini di iPhone SAJA atau di laptop SAJA (laptop punya paket
+sendiri: MULAI-HANYA-LAPTOP.bat di folder paling luar paket ZIP ID NAVY). Keduanya tidak saling membutuhkan; bila suatu hari ingin memakai laptop dari jauh, sambungkan
+(Langkah 4, opsional) tanpa kehilangan apa pun di iPhone.
+
+Isi folder:  index.html (aplikasi) · sw.js (agar bisa dibuka lagi tanpa sinyal) · manifest.webmanifest · icon-180.png · icon-512.png · zxing_reader.wasm (pembaca barcode/QR, dimuat saat pemindai dipakai) · LISENSI-PIHAK-KETIGA.txt (lisensi pembaca itu: sertakan bila Anda meng-host folder ini) · BACA-DULU.txt
+Folder ini dipasang APA ADANYA, tidak ada langkah build dan tidak ada kunci di dalam berkasnya.
+
+KENAPA HARUS DI ALAMAT HTTPS
+iPhone hanya mengizinkan mikrofon, kamera, lokasi, dan Face ID untuk halaman beralamat https://. Berkas yang dibuka langsung dari penyimpanan
+iPhone, atau dari alamat http://, tidak akan mendapat izin itu. Karena itu folder ini perlu diunggah ke hosting statis yang menyediakan https
+(semua pilihan di bawah gratis dan sudah https).
+
+LANGKAH 1 — UNGGAH FOLDER INI (pilih SATU)
+  A. GitHub Pages (disarankan: tetap online selama akunnya ada)
+     1. Buat repositori baru di github.com (nama bebas, mis. idnavy) dan unggah SEMUA berkas di folder ini ke akar repositori.
+     2. Settings > Pages > Source: Deploy from a branch > pilih cabang main dan folder / (root) > Save.
+     3. Tunggu beberapa menit; alamatnya https://NAMA-ANDA.github.io/NAMA-REPO/ (tanda / di akhir ikut).
+     Catatan: GitHub Pages gratis untuk repositori PUBLIK; repositori pribadi membutuhkan paket berbayar. Repositori publik berarti berkas
+     aplikasinya bisa dilihat orang; itu aman karena tidak ada kunci/rahasia di dalamnya (kunci Anda hanya ada di iPhone).
+  B. Cloudflare Pages (unggah langsung)
+     Buat akun gratis > Workers & Pages > Create application > Get started > "Drag and drop your files" > beri nama proyek > seret folder ini
+     (atau ZIP-nya) > Deploy. Batas yang berlaku saat ini: 1.000 berkas dan 25 MiB per berkas; paket ini jauh di bawahnya.
+  C. Netlify Drop (tercepat, tetapi baca catatannya)
+     Buka app.netlify.com/drop dan seret folder ini. TANPA akun, situs yang tidak "diklaim" dihapus otomatis dalam sekitar 1 jam. Untuk
+     dipakai tetap, daftar akun gratis dan klaim situsnya segera.
+  Cloudflare Drop (cloudflare.com/drop) juga berlaku sama: pratinjau 1 jam kecuali diklaim.
+  Apa pun pilihannya: jangan ganti alamat setelah dipakai. Data (memori, catatan, kunci) disimpan per alamat; pindah alamat = mulai dari nol
+  (cadangan: Pengaturan > Data > Ekspor cadangan, lalu Impor cadangan di alamat baru; kunci model harus diisi ulang).
+
+LANGKAH 2 — PASANG DI IPHONE
+  1. Buka alamatnya di SAFARI (bukan aplikasi pembaca di dalam aplikasi lain).
+  2. Ketuk Bagikan > Tambahkan ke Layar Utama > Tambah. Buka ID NAVY dari ikon baru itu (layar penuh).
+  3. Izinkan mikrofon saat diminta. Izin lokasi, kamera, dan Face ID diminta saat Anda memakai fiturnya.
+  Panduan yang sama muncul di dalam aplikasi: saat dibuka di Safari, kartu "Pasang di Layar Utama" (3 langkah bergambar) tampil sendiri.
+  Untuk iPhone LAIN: di ID NAVY ucapkan atau ketik "bagikan aplikasi", lalu pindai kode QR yang tampil (isinya hanya alamat folder ini,
+  tanpa kunci apa pun) atau kirim tautannya. iOS tidak mengizinkan pemasangan otomatis, jadi tiga ketukan itu tidak bisa dihilangkan.
+  Panduan satu halaman untuk orang awam ada di PASANG-DI-SINI.txt (di paket ZIP ID NAVY).
+
+LANGKAH 3 — ISI KUNCI MODEL (sekali)
+  Pada pembukaan pertama tanpa kunci, kartu "Satu langkah lagi: kunci model" muncul sendiri (atau ucapkan "isi kunci model"): tempel satu kunci,
+  ketuk "Simpan & periksa". Jalur lain di Pengaturan:
+  Pengaturan > Mode & sambungan > bagian "Kunci model di iPhone ini". Tempel kunci yang Anda punya (cukup satu), lalu "Simpan & periksa".
+  - Kunci Claude: dari akun Claude Console (pengembang) Anda. Kunci Gemini: dari Google AI Studio. Kunci OpenAI atau layanan yang kompatibel:
+    dari akun penyedia itu (isi juga "Alamat API", harus https, dan "Daftar model").
+  - SUARA JARVIS/FRIDAY dan PENGENAL UCAPAN memakai Gemini. Tanpa kunci Gemini, ID NAVY memakai suara bawaan iPhone dan Anda mengetik
+    (atau, untuk pengenal ucapan, isi kunci OpenAI + "Pengenal suara OpenAI").
+  - Bila kuota/saldo satu penyedia habis, ID NAVY pindah sendiri ke mesin lain yang kuncinya ada. Kuota penyedia sendiri tidak bisa dihapus
+    dari aplikasi mana pun; isi ulang saldo atau tambah kunci penyedia lain.
+  - Keamanan kunci: tersimpan di penyimpanan Safari milik alamat aplikasi ini di iPhone Anda saja (tidak dikirim ke laptop, tidak ikut cadangan
+    atau sinkronisasi). Tidak terenkripsi di luar kunci layar iPhone, jadi pakai kode sandi/Face ID, jangan serahkan iPhone terbuka ke orang
+    lain, dan sebaiknya buat kunci KHUSUS dengan batas pengeluaran di akun penyedia. "Hapus semua kunci" ada di bagian yang sama.
+
+LANGKAH 4 (OPSIONAL) — SAMBUNGKAN KE LAPTOP UNTUK KEPERLUAN JARAK JAUH
+  Hanya bila Anda ingin iPhone memakai laptop: model/suara dari server laptop, berkas dan aplikasi laptop, surel, relai notifikasi, model lokal.
+  1. Di laptop jalankan ID NAVY dengan alamat https (peluncur membuatnya lewat Tailscale; lihat server/README.md bagian 1 dan 2).
+  2. Ambil kode sambung. Di laptop: buka terminal di folder server lalu  node mulai.mjs --kode-sambung  (atau di ID NAVY di laptop:
+     Pengaturan > Mode & sambungan > "Sambungkan iPhone Mandiri (opsional)"). Kode berawalan IDN1. dan MEMUAT kunci akses: perlakukan seperti sandi.
+  3. Di iPhone: Pengaturan > Mode & sambungan > "Sambungkan ke laptop..." > tempel kode > Sambungkan. Aplikasi memeriksa alamat dan kunci lebih
+     dulu dan baru menyimpannya bila benar. (Tautan  https://ALAMAT-PAKET/#sambung=KODE  juga dikenali, tetapi aplikasi SELALU bertanya
+     persetujuan Anda dulu: tautan asing tidak bisa mengarahkan aplikasi ke server orang lain tanpa Anda tahu.)
+  4. Disarankan: di .env laptop isi CORS_ORIGINS=https://NAMA-ANDA.github.io (alamat paket Anda) agar hanya aplikasi Anda yang boleh memanggil
+     server. Kunci akses tetap wajib, jadi ini lapisan tambahan. IPHONE_APP_URL di .env membuat halaman kode sambung memberi tautan "tinggal buka".
+  5. Kembali berdiri sendiri kapan saja: "Putuskan (kembali Mandiri)". Alamat dan kunci laptop tetap tersimpan agar menyambung lagi cukup satu
+     ketukan; "Lupakan laptop" menghapusnya dari iPhone. Mengganti ACCESS_KEY di laptop mencabut semua perangkat yang tersambung.
+  Saat tersambung, kunci model dibaca dari .env LAPTOP, bukan dari iPhone. Saat diputus, kunci di iPhone dipakai lagi.
+
+APA YANG JALAN SAAT BERDIRI SENDIRI (tanpa laptop)
+  Percakapan dengan Claude/Gemini/OpenAI-kompatibel (pindah mesin otomatis) · suara dan pengenal ucapan via Gemini · mikrofon selalu aktif
+  tanpa tombol bicara dan pengecekan suara pemilik · Face ID · GPS, kamera · cuaca dan peta (Open-Meteo/OpenStreetMap, tanpa kunci) · timer ·
+  catatan · memori · rutinitas · Terbaru & grup · widget · bernyanyi/beatbox · kenali lagu, gambar, dan barcode/QR. Semua data ada di iPhone.
+  YANG BUTUH LAPTOP (mati sampai Anda menyambungkan, dan aplikasi menjelaskannya bila diminta): berkas dan aplikasi di laptop, surel IMAP,
+  relai notifikasi, model lokal (Ollama/LM Studio), suara dari server laptop. Mode "Luring" tanpa laptop berarti tidak ada model awan yang
+  dipanggil: timer, catatan, hitung, jam, Terbaru tetap jalan; jawaban model dan cuaca tidak.
+
+KAMERA PINTAR & PENGENAL LAGU
+  Ucapkan atau ketik: "lagu apa ini" · "cari lagu ..." · "pindai barcode" / "pindai QR" · "kenali gambar" · "tumbuhan apa ini" · "baca tulisan ini".
+  - Barcode/QR: dibaca DI iPhone (pembaca WebAssembly, tanpa kunci). Hanya TEKS kode yang dicari online (Open Food Facts, Open Library); gambar
+    kamera tidak dikirim. Tautan dari kode tidak dibuka otomatis (kode berisiko perlu ketukan "Saya paham"); sandi Wi-Fi dan OTP disembunyikan.
+  - Gambar/foto: dikirim ke model AI pilihan Anda (kunci Claude atau Gemini) hanya saat Anda mengetuk "Kenali gambar". Wajah orang tidak dinamai.
+    Jawabannya bisa keliru, dan diberi peringatan keselamatan (tumbuhan liar, jamur, obat).
+  - Lagu: rekaman ±12 detik dikirim ke pengenal pilihan Anda: token AudD (kolom opsional di kartu kunci; pencocokan sidik jari, paling akurat) atau
+    kunci Gemini (TEBAKAN yang selalu diberi label tebakan dan dicek ke katalog). Hasil: judul, penyanyi, album, tahun, genre, durasi, sampul,
+    cuplikan resmi 30 detik, tautan dengar. LIRIK tidak ditampilkan atau dinyanyikan (hak cipta): hanya tautan resmi.
+  - Saat berdiri sendiri, layanan itu dipanggil LANGSUNG dari iPhone. Bahwa AudD/iTunes mengizinkan akses dari peramban belum terbukti (lihat
+    BATAS YANG JUJUR); bila gagal, sambungkan ke laptop (Langkah 4) agar server laptop yang memanggilnya.
+
+TERBARU & GRUP (mengelompokkan data)
+  Ketuk tombol "Terbaru & memori" > tab Terbaru: satu daftar gabungan percakapan, catatan, memori, rutinitas, dan timer terbaru.
+  - Kelompokkan menurut: Waktu · Jenis · Grup · Perangkat (Perangkat hanya muncul bila ada lebih dari satu perangkat yang datanya disinkronkan).
+  - Saring menurut jenis atau grup, cari dengan kotak cari, SEMATKAN item penting (muncul di bagian Disematkan).
+  - Satu item boleh masuk beberapa grup (maks. 8); maks. 30 grup, 8 warna. "Kelola grup" untuk membuat, mengganti nama/warna, atau menghapus
+    grup (menghapus grup TIDAK menghapus isinya; hanya dilepas dari grup). Timer tampil di daftar tetapi tidak bisa dikelompokkan.
+  - Dengan suara atau ketikan, contoh:  "buat grup Latihan"  ·  "masukkan catatan terakhir ke grup Latihan"  ·  "kelompokkan percakapan ini ke grup
+    Kapal"  ·  "keluarkan catatan terakhir dari grup Latihan"  ·  "sematkan catatan terakhir"  ·  "tampilkan terbaru"  ·  "catatan terbaru"  ·
+    "tampilkan terbaru menurut grup"  ·  "ganti nama grup Latihan jadi Piket"  ·  "hapus grup Piket" (dikonfirmasi dulu)  ·  "apa saja grupku".
+    Nama grup yang belum ada dibuat otomatis saat Anda memasukkan sesuatu ke dalamnya.
+  - Cadangan (Pengaturan > Data > Ekspor cadangan) membawa grup dan penandanya bersama memori, catatan, rutinitas, dan profil. Riwayat percakapan
+    dan kunci model tidak ikut cadangan.
+
+MEMPERBARUI APLIKASI
+  Unggah folder versi baru ke alamat yang SAMA. Tutup ID NAVY sepenuhnya lalu buka lagi (kadang perlu dua kali: versi baru diambil di belakang
+  layar dan aktif pada pembukaan berikutnya). Data dan kunci Anda tetap ada karena alamatnya sama.
+
+BATAS YANG JUJUR
+  - Kartu pasang dan kartu kunci diuji di Chrome sungguhan (agen-pengguna iPhone; peristiwa pasang Chrome/Edge ditiru), belum di Safari/iOS sungguhan.
+  - Kamera pintar dan pengenal lagu diuji di Chrome sungguhan dengan kamera/mikrofon PALSU dan layanan luar palsu. Belum di iPhone nyata (kamera belakang,
+    mikrofon Safari), belum dengan AudD/iTunes/MusicBrainz/Open Food Facts sungguhan, dan akurasi di dunia nyata belum diukur. Pengenalan gambar dan
+    tebakan lagu adalah jawaban model AI dan bisa keliru; data produk/buku berasal dari basis data komunitas dan bisa keliru atau usang.
+  - BELUM DIUJI di iPhone/Safari sungguhan dan belum di hosting statis sungguhan. Yang diuji: Chrome sungguhan berukuran iPhone 14 Pro Max, dilayani
+    dari sub-folder seperti GitHub Pages, dengan penyedia AI dipalsukan di alamat aslinya; plus uji logika otak langsung dan model sambungan.
+    Hal khas iOS (izin mikrofon yang ditanyakan ulang, perilaku layar utama, Face ID sungguhan) baru terbukti setelah Anda mencobanya.
+  - Akses langsung dari peramban ke penyedia (CORS) belum dibuktikan dengan penyedia sungguhan. Claude, Gemini, dan OpenAI diperkirakan mengizinkannya
+    (Claude lewat header akses-peramban yang disediakan Anthropic), tetapi itu belum saya buktikan; layanan kompatibel-OpenAI pihak lain sebagian
+    TIDAK mengizinkan. Bila muncul "Tidak terjangkau dari peramban ini", penyedia itu menolak akses dari peramban: pakai penyedia lain atau
+    sambungkan ke laptop.
+  - "Selalu aktif" = selama aplikasi terbuka dan layar menyala. iOS menangguhkan halaman web saat layar terkunci atau aplikasi di latar belakang.
+    Atur Layar & Kecerahan > Kunci Otomatis > Tidak Pernah saat dipakai.
+  - Wajah pemilik = Face ID iPhone sebagai gerbang di perangkat; aplikasi tidak mengenali wajah dari gambar kamera. Membuka aplikasi lain hanya
+    lewat skema URL/Pintasan yang tersedia, bukan "semua aplikasi".
+  - Sinkronisasi terenkripsi antarperangkat hanya ada di versi artifact Claude. Antara iPhone Mandiri dan laptop, data TIDAK otomatis sama:
+    tiap perangkat menyimpan datanya sendiri (pindahkan lewat Ekspor/Impor cadangan). Tersambung ke laptop hanya berarti memakai kemampuan laptop
+    (model, suara, berkas, surel), bukan menyamakan memori, catatan, atau grup.
+  - Di versi artifact yang disinkronkan, bila dua perangkat mengubah keanggotaan grup item yang SAMA pada saat bersamaan, yang terakhir menang
+    per item; keanggotaan tidak digabung.
+  - Siri tidak bisa dijadikan model (Apple tidak menyediakan API), dan iPhone 14 Pro Max tidak mendukung Apple Intelligence.
